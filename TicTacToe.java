@@ -1,55 +1,31 @@
-import java.util.Random;
-
 public class TicTacToe {
 
-    static char[][] board = {
-            {'-', '-', '-'},
-            {'-', '-', '-'},
-            {'-', '-', '-'}
-    };
-
-    static char computerSymbol = 'O';
+    static boolean isHumanTurn = true;
+    static boolean gameOver = false;
 
     public static void main(String[] args) {
 
-        computerMove();
+        while (!gameOver) {
 
-        printBoard();
-    }
+            if (isHumanTurn) {
 
-    static void computerMove() {
+                System.out.println("Human Turn");
 
-        Random random = new Random();
+            } else {
 
-        int row;
-        int col;
-
-        while (true) {
-
-            int slot = random.nextInt(9) + 1;
-
-            row = (slot - 1) / 3;
-            col = (slot - 1) % 3;
-
-            if (board[row][col] == '-') {
-
-                board[row][col] = computerSymbol;
-
-                break;
-            }
-        }
-    }
-
-    static void printBoard() {
-
-        for (int r = 0; r < 3; r++) {
-
-            for (int c = 0; c < 3; c++) {
-
-                System.out.print(board[r][c] + " ");
+                System.out.println("Computer Turn");
             }
 
-            System.out.println();
+            switchTurn();
+
+            gameOver = true;
         }
+
+        System.out.println("Game Over");
+    }
+
+    static void switchTurn() {
+
+        isHumanTurn = !isHumanTurn;
     }
 }
