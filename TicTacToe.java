@@ -1,39 +1,52 @@
+import java.util.Random;
+
 public class TicTacToe {
 
-    static char[][] board = new char[3][3];
+    static char[][] board = {
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
+    };
+
+    static char computerSymbol = 'O';
 
     public static void main(String[] args) {
 
-        initializeBoard();
-
-        placeMove(0, 0, 'X');
+        computerMove();
 
         printBoard();
     }
 
-    static void initializeBoard() {
+    static void computerMove() {
 
-        for (int row = 0; row < 3; row++) {
+        Random random = new Random();
 
-            for (int col = 0; col < 3; col++) {
+        int row;
+        int col;
 
-                board[row][col] = '-';
+        while (true) {
+
+            int slot = random.nextInt(9) + 1;
+
+            row = (slot - 1) / 3;
+            col = (slot - 1) % 3;
+
+            if (board[row][col] == '-') {
+
+                board[row][col] = computerSymbol;
+
+                break;
             }
         }
     }
 
-    static void placeMove(int row, int col, char symbol) {
-
-        board[row][col] = symbol;
-    }
-
     static void printBoard() {
 
-        for (int row = 0; row < 3; row++) {
+        for (int r = 0; r < 3; r++) {
 
-            for (int col = 0; col < 3; col++) {
+            for (int c = 0; c < 3; c++) {
 
-                System.out.print(board[row][col] + " ");
+                System.out.print(board[r][c] + " ");
             }
 
             System.out.println();
