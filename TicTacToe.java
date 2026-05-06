@@ -1,20 +1,29 @@
 public class TicTacToe {
 
+    static char[][] board = {
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
+    };
+
     public static void main(String[] args) {
 
-        int slot = 7;
+        int row = 1;
+        int col = 1;
 
-        System.out.println("Row: " + getRowFromSlot(slot));
-        System.out.println("Column: " + getColFromSlot(slot));
+        System.out.println(isValidMove(row, col));
     }
 
-    static int getRowFromSlot(int slot) {
+    static boolean isValidMove(int row, int col) {
 
-        return (slot - 1) / 3;
-    }
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
 
-    static int getColFromSlot(int slot) {
+        if (board[row][col] != '-') {
+            return false;
+        }
 
-        return (slot - 1) % 3;
+        return true;
     }
 }
